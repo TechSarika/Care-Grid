@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  body {
+    background-color: #F6F3EE;
+    color: #1E2A28;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+}
+
+/* Leaflet map overrides for Tailwind v4 and CareGrid editorial palette */
+.leaflet-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #F6F3EE;
+}
+
+.leaflet-container img.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #E4DED3 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background-color: #FFFFFF !important;
+  color: #1F4E45 !important;
+  border-bottom: 1px solid #E4DED3 !important;
+  width: 28px !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  font-size: 14px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #F6F3EE !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E4DED3 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: #1E2A28 !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E4DED3 !important;
+  box-shadow: none !important;
+}
+
+.leaflet-tooltip {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E4DED3 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  padding: 5px 8px !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #6B7772 !important;
+  font-size: 9px !important;
+  padding: 1px 6px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #1F4E45 !important;
+}
+
+.caregrid-zone-label,
+.caregrid-zone-caption {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Custom scrollbars and styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F3EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CCC0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8ADA0;
+}

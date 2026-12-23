@@ -1,0 +1,8 @@
+{
+  "name": "CareGrid - Community Health Resource Intelligence",
+  "description": "A decision-support tool for NGOs and health centers to analyze community health demands, prioritize high-risk cases, detect anomalies, and optimize resource allocation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

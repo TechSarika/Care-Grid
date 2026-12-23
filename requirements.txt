@@ -1,0 +1,12 @@
+streamlit==1.42.0
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.6.1
+scipy==1.15.1
+plotly==6.0.0
+pulp==2.9.0
+reportlab==4.3.1
+joblib==1.4.2
+anthropic==0.45.2
+python-dateutil==2.9.0.post0
+openpyxl==3.1.5

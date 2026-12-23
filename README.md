@@ -1,11 +1,26 @@
-<div align="center">
+# CareGrid - Community Health Resource Intelligence
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A decision-support tool for NGOs and health centers to analyze community health demands, prioritize high-risk cases, detect anomaly surges, and optimize resource allocation across operational zones.
 
-  <h1>Built with AI Studio</h2>
+## Features
+- **Overview Dashboard**: High-level KPI monitoring, temporal trends, zone distributions, condition breakdown, interactive GIS scatter map, and real-time alerts.
+- **Data & Quality Pipeline**: Dataset validation, automated deduplication, median/mode imputation, IQR outlier capping, summary statistics, and correlation analysis.
+- **Priority Classification**: Random Forest model classifying triage urgency (Critical, High, Medium, Low) with explainability feature weights and zone-wise fairness audit.
+- **Need Clusters**: K-Means clustering (k=4) with silhouette validation and 2D PCA visualization identifying demographic and clinical vulnerability cohorts.
+- **Anomaly Detection**: Isolation Forest on weekly case volume and wait time spikes, recording flags to the alerts database.
+- **Resource Allocation**: PuLP Linear Programming optimization for staff, beds, medicine, and camps vs. naive equal-split allocation.
+- **Intelligence Reports**: Automated Markdown synthesis with Claude LLM support (Anthropic API with offline fallback) and PDF export.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Architecture
+- `app.py`: Main entry point with sidebar navigation and global filters.
+- `pages/`: 7 dedicated analytics and decision-support pages.
+- `services/`: Core logic modules (no Streamlit dependencies):
+  - `datagen.py`, `preprocess.py`, `db.py`, `priority.py`, `clusters.py`, `anomaly.py`, `allocation.py`, `kpis.py`, `reports.py`
+- `data/`: SQLite database `caregrid.db`.
+- `models/`: Persisted joblib model artifacts.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Setup & Running
+```bash
+pip install -r requirements.txt
+streamlit run app.py --server.port 8080 --server.address 0.0.0.0 --server.headless true
+```
